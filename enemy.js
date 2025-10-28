@@ -126,24 +126,23 @@ export default class Enemy {
         // Now handled by Three.js render loop
     }
 
-    resize(oldGameWidth, oldGameHeight) {
+    resize(newGameWidth, newGameHeight, oldGameWidth, oldGameHeight) {
         const xRatio = (this.x + this.width / 2) / oldGameWidth;
         const yRatio = (this.y + this.height / 2) / oldGameHeight;
 
-        const oldBaseWidth = this.baseWidth;
-        this.baseWidth = this.game.width * 0.08;
+        this.baseWidth = newGameWidth * 0.08;
         if (this.type === 'red') {
             this.baseWidth *= 1.2;
         }
         this.baseHeight = this.baseWidth;
 
         // The current width/height is based on scale, so we update the base and let update() handle the current size
-        const currentScale = this.width / oldBaseWidth;
+        const currentScale = this.width / (oldGameWidth * 0.08 * (this.type === 'red' ? 1.2 : 1));
         this.width = this.baseWidth * currentScale;
         this.height = this.baseHeight * currentScale;
         
-        this.x = (this.game.width * xRatio) - this.width / 2;
-        this.y = (this.game.height * yRatio) - this.height / 2;
+        this.x = (newGameWidth * xRatio) - this.width / 2;
+        this.y = (newGameHeight * yRatio) - this.height / 2;
 
         // We don't need to rescale the mesh directly since its scale is set in the update loop based on animation.
         // We only need to update the health bar geometry.

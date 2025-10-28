@@ -259,10 +259,10 @@ export default class Game {
         this.input.resize(oldWidth);
 
         // Resize all game objects
-        this.player.resize(oldWidth, oldHeight);
+        this.player.resize(width, height, oldWidth, oldHeight);
         
         const resizeObjects = (arr) => arr.forEach(obj => {
-            if (obj.resize) obj.resize(oldWidth, oldHeight);
+            if (obj.resize) obj.resize(width, height, oldWidth, oldHeight);
         });
         resizeObjects(this.barrels);
         resizeObjects(this.barriers);

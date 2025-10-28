@@ -81,15 +81,15 @@ export default class Barrier {
         // Drawing is now handled by Three.js main loop
     }
 
-    resize(oldGameWidth, oldGameHeight) {
-        const yRatio = oldGameHeight > 0 ? (this.y + this.height / 2) / oldGameHeight : 0;
+    resize(newGameWidth, newGameHeight, oldGameWidth, oldGameHeight) {
+        const yRatio = oldGameHeight > 0 ? this.y / oldGameHeight : 0;
 
-        const laneWidth = this.game.width / 3;
+        const laneWidth = newGameWidth / 3;
         this.width = laneWidth;
         this.height = this.width / 5;
         
         this.x = this.lane * laneWidth;
-        this.y = (this.game.height * yRatio) - (this.height / 2);
+        this.y = newGameHeight * yRatio;
 
         // Re-create geometry with new dimensions
         const oldGeo = this.mesh.geometry;

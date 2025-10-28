@@ -43,10 +43,9 @@ export default class InputHandler {
         const handleDragMove = (e) => {
             if (this.isDragging) {
                 const canvasRect = canvas.getBoundingClientRect();
-                const currentXInCanvas = getEventX(e) - canvasRect.left;
-                const dragStartXInCanvas = this.dragStartX - canvasRect.left;
-                const dx = currentXInCanvas - dragStartXInCanvas;
-                this.targetX = this.playerStartX + dx + this.game.player.width / 2;
+                const currentX = getEventX(e) - canvasRect.left; // Adjust for canvas offset
+                const dx = currentX - (this.dragStartX - canvasRect.left);
+                this.targetX = this.playerStartX + dx; // Don't add player width here, it's handled in update
                 this.clampTargetX();
             }
         };
@@ -66,6 +65,9 @@ export default class InputHandler {
                 this.game.player.useBomb();
             }
         };
+
+        canvas.addEventListener('mousedown', handleDragStart);
+        canvas.addEventListener('touchstart', handleDragStart, { passive: false });
 
         canvas.addEventListener('mousemove', handleDragMove);
         canvas.addEventListener('touchmove', (e) => {
