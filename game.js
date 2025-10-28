@@ -226,17 +226,16 @@ export default class Game {
         this.bombEffects.push(new BombExplosionEffect(this, playerX, playerY));
     }
     
-    resize(width, height) {
-        const oldWidth = this.width;
-        const oldHeight = this.height;
-
+    resize(width, height, oldWidth, oldHeight) {
         this.width = width;
         this.height = height;
 
         // Resize all game objects
         this.player.resize(oldWidth, oldHeight);
         
-        const resizeObjects = (arr) => arr.forEach(obj => obj.resize(oldWidth, oldHeight));
+        const resizeObjects = (arr) => arr.forEach(obj => {
+            if (obj.resize) obj.resize(oldWidth, oldHeight);
+        });
         resizeObjects(this.barrels);
         resizeObjects(this.barriers);
         resizeObjects(this.enemies);

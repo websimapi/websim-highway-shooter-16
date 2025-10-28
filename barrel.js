@@ -135,16 +135,16 @@ export default class Barrel {
     }
     
     resize(oldGameWidth, oldGameHeight) {
-        const xRatio = this.x / oldGameWidth;
         const yRatio = this.y / oldGameHeight;
-        
+
         const laneWidth = this.game.width / 3;
         const subLaneWidth = laneWidth / 3;
 
         this.width = subLaneWidth * 0.85;
         this.height = this.width;
-        
-        this.x = this.game.width * xRatio;
+
+        const laneStartX = this.lane * laneWidth;
+        this.x = laneStartX + (this.subLane * subLaneWidth) + (subLaneWidth / 2) - (this.width / 2);
         this.y = this.game.height * yRatio;
 
         // Re-scale the mesh
