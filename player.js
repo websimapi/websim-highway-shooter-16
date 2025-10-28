@@ -73,8 +73,10 @@ export default class Player {
     }
 
     resize(oldGameWidth, oldGameHeight) {
+        // Store the old width before recalculating it.
+        const oldPlayerWidth = this.width;
         // Calculate the player's current center X as a ratio of the old game width
-        const xRatio = oldGameWidth > 0 ? (this.x + this.width / 2) / oldGameWidth : 0.5;
+        const xRatio = oldGameWidth > 0 ? (this.x + oldPlayerWidth / 2) / oldGameWidth : 0.5;
 
         this.width = Math.min(this.game.width * 0.15, 80);
         this.height = this.width;

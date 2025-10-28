@@ -35,7 +35,7 @@ export default class InputHandler {
             this.dragStartX = getEventX(e);
             this.touchStartX = getEventX(e);
             this.touchStartY = getEventY(e);
-            this.playerStartX = this.game.player.x + this.game.player.width / 2; // Use player center
+            this.playerStartX = this.game.player.x;
             // Prevent default behavior for touch events to stop scrolling.
             if (e.type === 'touchstart') e.preventDefault();
         };
@@ -43,14 +43,10 @@ export default class InputHandler {
         const handleDragMove = (e) => {
             if (this.isDragging) {
                 const canvasRect = canvas.getBoundingClientRect();
-                const currentScreenX = getEventX(e);
-                const startScreenX = this.dragStartX;
-                const dx = currentScreenX - startScreenX;
-
-                // Scale the mouse/touch movement from screen pixels to game pixels
-                const scaledDx = dx * (this.game.width / canvasRect.width);
-                
-                this.targetX = this.playerStartX + scaledDx;
+                const currentXInCanvas = getEventX(e) - canvasRect.left;
+                const dragStartXInCanvas = this.dragStartX - canvasRect.left;
+                const dx = currentXInCanvas - dragStartXInCanvas;
+                this.targetX = this.playerStartX + dx + this.game.player.width / 2;
                 this.clampTargetX();
             }
         };
@@ -71,11 +67,8 @@ export default class InputHandler {
             }
         };
 
-        canvas.addEventListener('mousedown', handleDragStart);
-        canvas.addEventListener('touchstart', handleDragStart, { passive: false });
-
-        window.addEventListener('mousemove', handleDragMove);
-        window.addEventListener('touchmove', (e) => {
+        canvas.addEventListener('mousemove', handleDragMove);
+        canvas.addEventListener('touchmove', (e) => {
             e.preventDefault();
             handleDragMove(e);
         }, { passive: false });

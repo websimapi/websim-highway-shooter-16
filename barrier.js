@@ -82,14 +82,14 @@ export default class Barrier {
     }
 
     resize(oldGameWidth, oldGameHeight) {
-        const yRatio = oldGameHeight > 0 ? this.y / oldGameHeight : 0;
+        const yRatio = oldGameHeight > 0 ? (this.y + this.height / 2) / oldGameHeight : 0;
 
         const laneWidth = this.game.width / 3;
         this.width = laneWidth;
         this.height = this.width / 5;
         
         this.x = this.lane * laneWidth;
-        this.y = this.game.height * yRatio;
+        this.y = (this.game.height * yRatio) - (this.height / 2);
 
         // Re-create geometry with new dimensions
         const oldGeo = this.mesh.geometry;

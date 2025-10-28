@@ -51,8 +51,14 @@ export default class PowerUp {
         const xRatio = (this.x + this.width / 2) / oldGameWidth;
         const yRatio = (this.y + this.height / 2) / oldGameHeight;
         
+        // Powerup width is fixed, so no need to recalculate it.
+        
         this.x = (this.game.width * xRatio) - this.width / 2;
         this.y = (this.game.height * yRatio) - this.height / 2;
+
+        // The mesh size is constant, so we only need to update its position in the world
+        this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;
+        this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
     }
 
     destroy() {

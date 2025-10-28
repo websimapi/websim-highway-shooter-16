@@ -44,10 +44,10 @@ export default class Projectile {
 
     resize(oldGameWidth, oldGameHeight) {
         if (oldGameWidth <= 0 || oldGameHeight <= 0) return;
-        const xRatio = this.x / oldGameWidth;
-        const yRatio = this.y / oldGameHeight;
+        const xRatio = (this.x + this.width / 2) / oldGameWidth;
+        const yRatio = this.y / oldGameHeight; // Y is fine as is, since it's just moving down
 
-        this.x = this.game.width * xRatio;
+        this.x = (this.game.width * xRatio) - (this.width / 2);
         this.y = this.game.height * yRatio;
         
         this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;

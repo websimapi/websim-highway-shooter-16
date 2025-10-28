@@ -130,6 +130,7 @@ export default class Enemy {
         const xRatio = (this.x + this.width / 2) / oldGameWidth;
         const yRatio = (this.y + this.height / 2) / oldGameHeight;
 
+        const oldBaseWidth = this.baseWidth;
         this.baseWidth = this.game.width * 0.08;
         if (this.type === 'red') {
             this.baseWidth *= 1.2;
@@ -137,7 +138,7 @@ export default class Enemy {
         this.baseHeight = this.baseWidth;
 
         // The current width/height is based on scale, so we update the base and let update() handle the current size
-        const currentScale = this.width / (oldGameWidth * 0.08 * (this.type === 'red' ? 1.2 : 1));
+        const currentScale = this.width / oldBaseWidth;
         this.width = this.baseWidth * currentScale;
         this.height = this.baseHeight * currentScale;
         
