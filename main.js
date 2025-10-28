@@ -32,8 +32,8 @@ window.addEventListener('load', () => {
     const handleResize = () => {
         // No need for a debounce, as setCanvasSize and game.resize handle it efficiently.
         // The main issue with the old debounce was capturing old sizes incorrectly.
-        const oldWidth = game ? game.width : canvas.width;
-        const oldHeight = game ? game.height : canvas.height;
+        const oldWidth = canvas.width;
+        const oldHeight = canvas.height;
 
         setCanvasSize(); 
         

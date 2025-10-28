@@ -233,21 +233,9 @@ export default class Game {
     resizeBackground() {
         if (!this.laneMarker1 || !this.laneMarker2) return;
 
-        const laneWidth = this.width / 3;
-        
-        this.laneMarker1.position.x = -laneWidth; // Position is at the line, not middle of lane
-        this.laneMarker2.position.x = 0; // The markers are lines between lanes
-
-        // Adjust scale to match new height
-        this.laneMarker1.scale.y = this.height / (this.laneMarker1.geometry.parameters.height || 1);
-        this.laneMarker2.scale.y = this.height / (this.laneMarker2.geometry.parameters.height || 1);
-        
-        // This is a more robust way to handle the background for Three.js
-        const planeGeo = new THREE.PlaneGeometry(this.width, this.height);
-        this.laneMarker1.geometry.dispose();
-        this.laneMarker2.geometry.dispose();
-        this.laneMarker1.geometry = new THREE.PlaneGeometry(4, this.height);
-        this.laneMarker2.geometry = new THREE.PlaneGeometry(4, this.height);
+        // The lane markers are simple planes, we can just scale them.
+        this.laneMarker1.scale.set(1, this.height / 10, 1); // Assuming original height was 10 for scale calc
+        this.laneMarker2.scale.set(1, this.height / 10, 1);
 
         this.laneMarker1.position.x = -this.width / 6;
         this.laneMarker2.position.x = this.width / 6;
