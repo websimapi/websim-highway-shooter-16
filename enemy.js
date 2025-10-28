@@ -39,11 +39,7 @@ export default class Enemy {
         const geometry = new THREE.PlaneGeometry(this.width, this.height);
         const material = new THREE.MeshBasicMaterial({ map: this.texture, transparent: true });
         this.mesh = new THREE.Mesh(geometry, material);
-        this.mesh.position.set(
-            this.x + this.width / 2 - this.game.width / 2,
-            -this.y - this.height / 2 + this.game.height / 2,
-            1
-        );
+        this.mesh.position.set(this.x - this.game.width / 2, this.y * -1 + this.game.height / 2, 1);
         this.game.scene.add(this.mesh);
 
         // Health bar
@@ -130,36 +126,45 @@ export default class Enemy {
         // Now handled by Three.js render loop
     }
 
-    resize(newGameWidth, newGameHeight, oldGameWidth, oldGameHeight) {
+    resize(oldGameWidth, oldGameHeight) {
+        if (oldGameWidth <= 0 || oldGameHeight <= 0) return;
+
         const xRatio = (this.x + this.width / 2) / oldGameWidth;
         const yRatio = (this.y + this.height / 2) / oldGameHeight;
 
-        this.baseWidth = newGameWidth * 0.08;
+        const oldBaseWidth = this.baseWidth;
+
+        this.baseWidth = this.game.width * 0.08;
         if (this.type === 'red') {
             this.baseWidth *= 1.2;
         }
         this.baseHeight = this.baseWidth;
 
         // The current width/height is based on scale, so we update the base and let update() handle the current size
-        const currentScale = this.width / (oldGameWidth * 0.08 * (this.type === 'red' ? 1.2 : 1));
+        const currentScale = this.width / oldBaseWidth;
         this.width = this.baseWidth * currentScale;
         this.height = this.baseHeight * currentScale;
         
-        this.x = (newGameWidth * xRatio) - this.width / 2;
-        this.y = (newGameHeight * yRatio) - this.height / 2;
+        this.x = (this.game.width * xRatio) - this.width / 2;
+        this.y = (this.game.height * yRatio) - this.height / 2;
 
         // We don't need to rescale the mesh directly since its scale is set in the update loop based on animation.
         // We only need to update the health bar geometry.
-        const healthBarGeo = new THREE.PlaneGeometry(this.baseWidth, 5); // Use baseWidth for consistency
-        this.healthBarMesh.geometry.dispose();
-        this.healthBarMesh.geometry = healthBarGeo;
-        
-        const healthBarBgGeo = new THREE.PlaneGeometry(this.baseWidth, 5);
-        this.healthBarBgMesh.geometry.dispose();
-        this.healthBarBgMesh.geometry = healthBarBgGeo;
+        if(this.healthBarMesh) {
+            this.healthBarMesh.geometry.dispose();
+            this.healthBarMesh.geometry = new THREE.PlaneGeometry(this.baseWidth, 5);
+        }
+        if(this.healthBarBgMesh) {
+            this.healthBarBgMesh.geometry.dispose();
+            this.healthBarBgMesh.geometry = new THREE.PlaneGeometry(this.baseWidth, 5);
+        }
 
-        this.hit(); // Call hit to recalculate health bar scale and position
-        this.health++; // and undo the damage from hit()
+        // Recalculate health bar visual state
+        if (this.health < this.maxHealth) {
+             const healthRatio = Math.max(0, this.health / this.maxHealth);
+             this.healthBarMesh.scale.x = healthRatio;
+             this.healthBarMesh.position.x = -(this.baseWidth * (1 - healthRatio)) / 2;
+        }
     }
 
     hit() {

@@ -134,10 +134,10 @@ export default class Barrel {
         // This is now handled by the main Three.js render loop in game.js
     }
     
-    resize(newGameWidth, newGameHeight, oldGameWidth, oldGameHeight) {
-        const yRatio = oldGameHeight > 0 ? this.y / oldGameHeight : 0;
+    resize(oldGameWidth, oldGameHeight) {
+        const yRatio = oldGameHeight > 0 ? (this.y + this.height / 2) / oldGameHeight : 0;
 
-        const laneWidth = newGameWidth / 3;
+        const laneWidth = this.game.width / 3;
         const subLaneWidth = laneWidth / 3;
 
         const oldWidth = this.width;
@@ -146,19 +146,13 @@ export default class Barrel {
 
         const laneStartX = this.lane * laneWidth;
         this.x = laneStartX + (this.subLane * subLaneWidth) + (subLaneWidth / 2) - (this.width / 2);
-        this.y = newGameHeight * yRatio;
+        this.y = (this.game.height * yRatio) - (this.height / 2);
 
         // Re-scale the mesh
         if (oldWidth > 0) {
             const scaleFactor = this.width / oldWidth;
-            this.mesh.scale.x *= scaleFactor;
-            this.mesh.scale.y *= scaleFactor;
-            this.mesh.scale.z *= scaleFactor;
-            
-            // Re-scale the text mesh
-            this.textMesh.scale.x *= scaleFactor;
-            this.textMesh.scale.y *= scaleFactor;
-            this.textMesh.scale.z *= scaleFactor;
+            this.mesh.scale.multiplyScalar(scaleFactor);
+            this.textMesh.scale.multiplyScalar(scaleFactor);
         }
     }
 

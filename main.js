@@ -27,21 +27,19 @@ window.addEventListener('load', () => {
     };
     
     let game;
-    let resizeTimeout;
 
     const handleResize = () => {
-        // Debounce resize events to avoid performance issues and layout thrashing
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            const oldWidth = canvas.width;
-            const oldHeight = canvas.height;
-    
-            setCanvasSize(); 
-            
-            if (game) {
-                game.resize(canvas.width, canvas.height, oldWidth, oldHeight);
-            }
-        }, 100); // 100ms debounce
+        // The core issue is that `game.width` and `canvas.width` could be out of sync
+        // during a resize event. We must capture the state *before* any changes.
+        const oldWidth = game ? game.width : canvas.width;
+        const oldHeight = game ? game.height : canvas.height;
+
+        setCanvasSize(); 
+        
+        if (game) {
+            // Pass the captured old dimensions to the game's resize handler.
+            game.resize(canvas.width, canvas.height, oldWidth, oldHeight);
+        }
     };
     
     handleResize(); // Call it once on load

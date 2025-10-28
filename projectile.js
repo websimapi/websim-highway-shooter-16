@@ -42,16 +42,16 @@ export default class Projectile {
         // Handled by Three.js
     }
 
-    resize(newGameWidth, newGameHeight, oldGameWidth, oldGameHeight) {
+    resize(oldGameWidth, oldGameHeight) {
         if (oldGameWidth <= 0 || oldGameHeight <= 0) return;
-        const xRatio = this.x / oldGameWidth;
-        const yRatio = this.y / oldGameHeight;
+        const xRatio = (this.x + this.width / 2) / oldGameWidth;
+        const yRatio = (this.y + this.height / 2) / oldGameHeight;
 
-        this.x = newGameWidth * xRatio;
-        this.y = newGameHeight * yRatio;
+        this.x = (this.game.width * xRatio) - (this.width / 2);
+        this.y = (this.game.height * yRatio) - (this.height / 2);
         
-        this.mesh.position.x = this.x + this.width / 2 - newGameWidth / 2;
-        this.mesh.position.y = -this.y - this.height / 2 + newGameHeight / 2;
+        this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;
+        this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
     }
 
     destroy() {
@@ -63,3 +63,4 @@ export default class Projectile {
         }
     }
 }
+

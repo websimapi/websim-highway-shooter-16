@@ -232,10 +232,12 @@ export default class Game {
     
     resizeBackground() {
         if (!this.laneMarker1 || !this.laneMarker2) return;
-
-        // The lane markers are simple planes, we can just scale them.
-        this.laneMarker1.scale.set(1, this.height / 10, 1); // Assuming original height was 10 for scale calc
-        this.laneMarker2.scale.set(1, this.height / 10, 1);
+        
+        // This is a more robust way to handle the background for Three.js
+        this.laneMarker1.geometry.dispose();
+        this.laneMarker2.geometry.dispose();
+        this.laneMarker1.geometry = new THREE.PlaneGeometry(4, this.height);
+        this.laneMarker2.geometry = new THREE.PlaneGeometry(4, this.height);
 
         this.laneMarker1.position.x = -this.width / 6;
         this.laneMarker2.position.x = this.width / 6;
@@ -247,10 +249,10 @@ export default class Game {
         this.input.resize(oldWidth);
 
         // Resize all game objects
-        this.player.resize(width, height, oldWidth, oldHeight);
+        this.player.resize(oldWidth, oldHeight);
         
         const resizeObjects = (arr) => arr.forEach(obj => {
-            if (obj.resize) obj.resize(width, height, oldWidth, oldHeight);
+            if (obj.resize) obj.resize(oldWidth, oldHeight);
         });
         resizeObjects(this.barrels);
         resizeObjects(this.barriers);

@@ -45,7 +45,7 @@ export default class InputHandler {
                 const canvasRect = canvas.getBoundingClientRect();
                 const currentX = getEventX(e) - canvasRect.left; // Adjust for canvas offset
                 const dx = currentX - (this.dragStartX - canvasRect.left);
-                this.targetX = this.playerStartX + dx + this.game.player.width / 2;
+                this.targetX = this.playerStartX + dx + this.game.player.width / 2; // Target center of player
                 this.clampTargetX();
             }
         };
@@ -65,9 +65,6 @@ export default class InputHandler {
                 this.game.player.useBomb();
             }
         };
-
-        canvas.addEventListener('mousedown', handleDragStart);
-        canvas.addEventListener('touchstart', handleDragStart, { passive: false });
 
         canvas.addEventListener('mousemove', handleDragMove);
         canvas.addEventListener('touchmove', (e) => {
