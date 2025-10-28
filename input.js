@@ -63,12 +63,6 @@ export default class InputHandler {
             }
         };
 
-        canvas.addEventListener('mousedown', handleDragStart);
-        canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            handleDragStart(e);
-        }, { passive: false });
-
         canvas.addEventListener('mousemove', handleDragMove);
         canvas.addEventListener('touchmove', (e) => {
             e.preventDefault();
@@ -77,6 +71,16 @@ export default class InputHandler {
 
         window.addEventListener('mouseup', handleDragEnd);
         window.addEventListener('touchend', handleDragEnd);
+    }
+
+    resize(oldGameWidth) {
+        if (oldGameWidth > 0) {
+            const targetXRatio = this.targetX / oldGameWidth;
+            this.targetX = this.game.width * targetXRatio;
+            this.clampTargetX();
+        } else {
+            this.targetX = this.game.width / 2;
+        }
     }
 
     clampTargetX() {
