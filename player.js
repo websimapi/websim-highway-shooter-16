@@ -90,6 +90,9 @@ export default class Player {
         // Recreate the mesh with the new dimensions
         if (this.mesh) {
             this.createMesh();
+            // Crucially, update the mesh's position right after resizing
+            this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;
+            this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
         }
     }
 

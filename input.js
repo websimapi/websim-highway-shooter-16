@@ -45,7 +45,7 @@ export default class InputHandler {
                 const canvasRect = canvas.getBoundingClientRect();
                 const currentX = getEventX(e) - canvasRect.left; // Adjust for canvas offset
                 const dx = currentX - (this.dragStartX - canvasRect.left);
-                this.targetX = this.playerStartX + dx; // Don't add player width here, it's handled in update
+                this.targetX = this.playerStartX + dx + this.game.player.width / 2;
                 this.clampTargetX();
             }
         };
