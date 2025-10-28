@@ -72,11 +72,25 @@ export default class Player {
         this.mesh.add(this.weaponMesh);
     }
 
-    resize() {
+    resize(oldGameWidth, oldGameHeight) {
+        // Calculate the player's current center X as a ratio of the old game width
+        const xRatio = oldGameWidth > 0 ? (this.x + this.width / 2) / oldGameWidth : 0.5;
+
         this.width = Math.min(this.game.width * 0.15, 80);
         this.height = this.width;
-        this.x = this.game.width / 2 - this.width / 2;
+
+        // Apply the ratio to the new game width to find the new center X
+        this.x = (this.game.width * xRatio) - (this.width / 2);
+
+        // Clamp to new bounds
+        this.x = Math.max(0, Math.min(this.game.width - this.width, this.x));
+
         this.y = this.game.height - this.height - 20;
+
+        // Recreate the mesh with the new dimensions
+        if (this.mesh) {
+            this.createMesh();
+        }
     }
 
     update(deltaTime, targetX) {

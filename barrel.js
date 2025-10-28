@@ -134,6 +134,29 @@ export default class Barrel {
         // This is now handled by the main Three.js render loop in game.js
     }
     
+    resize(oldGameWidth, oldGameHeight) {
+        const xRatio = this.x / oldGameWidth;
+        const yRatio = this.y / oldGameHeight;
+        
+        const laneWidth = this.game.width / 3;
+        const subLaneWidth = laneWidth / 3;
+
+        this.width = subLaneWidth * 0.85;
+        this.height = this.width;
+        
+        this.x = this.game.width * xRatio;
+        this.y = this.game.height * yRatio;
+
+        // Re-scale the mesh
+        const oldRadius = this.mesh.geometry.parameters.radiusTop;
+        const newRadius = this.width / 2;
+        const scaleFactor = newRadius / oldRadius;
+        this.mesh.scale.set(scaleFactor, scaleFactor, scaleFactor);
+        
+        // Re-scale the text mesh
+        this.textMesh.scale.set(scaleFactor, scaleFactor, scaleFactor);
+    }
+
     updateHealthText() {
         const ctx = this.textContext;
         ctx.clearRect(0, 0, this.textCanvas.width, this.textCanvas.height);

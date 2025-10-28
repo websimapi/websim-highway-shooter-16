@@ -81,6 +81,27 @@ export default class Barrier {
         // Drawing is now handled by Three.js main loop
     }
 
+    resize(oldGameWidth, oldGameHeight) {
+        const xRatio = this.x / oldGameWidth;
+        const yRatio = this.y / oldGameHeight;
+
+        const laneWidth = this.game.width / 3;
+        this.width = laneWidth;
+        this.height = this.width / 5;
+        
+        this.x = this.game.width * xRatio;
+        this.y = this.game.height * yRatio;
+
+        // Re-create geometry with new dimensions
+        const oldGeo = this.mesh.geometry;
+        this.mesh.geometry = new THREE.PlaneGeometry(this.width, this.height);
+        oldGeo.dispose();
+
+        const oldTextGeo = this.textMesh.geometry;
+        this.textMesh.geometry = new THREE.PlaneGeometry(this.height * 1.5, this.height * 0.75);
+        oldTextGeo.dispose();
+    }
+
     updateHealthText() {
         const ctx = this.textContext;
         ctx.clearRect(0, 0, this.textCanvas.width, this.textCanvas.height);

@@ -221,12 +221,31 @@ export default class Game {
         this.barriers.forEach(checkAndDestroy);
         this.enemies.forEach(checkAndDestroy);
         this.onScoreUpdate(this.score);
+
+        // Also add a visual explosion effect
+        this.bombEffects.push(new BombExplosionEffect(this, playerX, playerY));
     }
     
     resize(width, height) {
+        const oldWidth = this.width;
+        const oldHeight = this.height;
+
         this.width = width;
         this.height = height;
-        this.player.resize();
+
+        // Resize all game objects
+        this.player.resize(oldWidth, oldHeight);
+        
+        const resizeObjects = (arr) => arr.forEach(obj => obj.resize(oldWidth, oldHeight));
+        resizeObjects(this.barrels);
+        resizeObjects(this.barriers);
+        resizeObjects(this.enemies);
+        resizeObjects(this.powerups);
+        resizeObjects(this.projectiles);
+        
+        // The spawner doesn't hold objects, but its internal logic might depend on screen size in the future.
+        // For now it seems okay without a resize method.
+        // this.spawner.resize(oldWidth, oldHeight);
 
         this.camera.aspect = width / height;
         const fov = 2 * Math.atan((height / 2) / 1000) * (180 / Math.PI);

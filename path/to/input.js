@@ -63,12 +63,6 @@ export default class InputHandler {
             }
         };
 
-        canvas.addEventListener('mousedown', handleDragStart);
-        canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            handleDragStart(e);
-        }, { passive: false });
-
         canvas.addEventListener('mousemove', handleDragMove);
         canvas.addEventListener('touchmove', (e) => {
             e.preventDefault();

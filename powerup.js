@@ -46,6 +46,14 @@ export default class PowerUp {
         // handled by three.js
     }
 
+    resize(oldGameWidth, oldGameHeight) {
+        const xRatio = this.x / oldGameWidth;
+        const yRatio = this.y / oldGameHeight;
+        
+        this.x = this.game.width * xRatio;
+        this.y = this.game.height * yRatio;
+    }
+
     destroy() {
         if (this.mesh) {
             this.game.scene.remove(this.mesh);

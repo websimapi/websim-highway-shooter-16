@@ -29,9 +29,12 @@ window.addEventListener('load', () => {
     let game;
 
     const handleResize = () => {
-        setCanvasSize();
+        const oldWidth = canvas.width;
+        const oldHeight = canvas.height;
+        setCanvasSize(); 
         if (game) {
             game.resize(canvas.width, canvas.height);
+            game.input.resize(oldWidth);
         }
     };
     
