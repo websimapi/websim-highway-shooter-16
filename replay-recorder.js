@@ -135,10 +135,23 @@ export default class ReplayRecorder {
         const assetBuffers = {};
         const audioBuffers = {};
 
-        const fetchAsset = async (path) => {
-            const response = await fetch(baseUrl + path);
-            if (!response.ok) throw new Error(`Failed to fetch asset: ${path}`);
-            return await response.arrayBuffer();
+        const fetchAsset = (path) => {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', baseUrl + path, true);
+                xhr.responseType = 'arraybuffer';
+                xhr.onload = () => {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        resolve(xhr.response);
+                    } else {
+                        reject(new Error(`Failed to fetch asset: ${path} with status ${xhr.status}`));
+                    }
+                };
+                xhr.onerror = () => {
+                    reject(new Error(`Network error while fetching asset: ${path}`));
+                };
+                xhr.send();
+            });
         };
 
         const assetPromises = Object.entries(assetPaths).map(async ([key, path]) => {
