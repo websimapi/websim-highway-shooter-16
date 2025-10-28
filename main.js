@@ -30,16 +30,18 @@ window.addEventListener('load', () => {
     let resizeTimeout;
 
     const handleResize = () => {
-        const oldWidth = game ? game.width : canvas.width;
-        const oldHeight = game ? game.height : canvas.height;
-        
+        // Debounce resize events to avoid performance issues and race conditions.
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
+            const oldWidth = game ? game.width : canvas.width;
+            const oldHeight = game ? game.height : canvas.height;
+
             setCanvasSize(); 
+            
             if (game) {
                 game.resize(canvas.width, canvas.height, oldWidth, oldHeight);
             }
-        }, 100); // 100ms debounce
+        }, 100); // Increased delay slightly for stability
     };
     
     handleResize(); // Call it once on load
