@@ -39,7 +39,11 @@ export default class Enemy {
         const geometry = new THREE.PlaneGeometry(this.width, this.height);
         const material = new THREE.MeshBasicMaterial({ map: this.texture, transparent: true });
         this.mesh = new THREE.Mesh(geometry, material);
-        this.mesh.position.set(this.x - this.game.width / 2, this.y * -1 + this.game.height / 2, 1);
+        this.mesh.position.set(
+            this.x + this.width / 2 - this.game.width / 2,
+            -this.y - this.height / 2 + this.game.height / 2,
+            1
+        );
         this.game.scene.add(this.mesh);
 
         // Health bar

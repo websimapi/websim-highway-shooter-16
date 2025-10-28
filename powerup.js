@@ -26,8 +26,8 @@ export default class PowerUp {
         this.mesh = new THREE.Mesh(geometry, material);
         // Start at correct position but offscreen vertically
         this.mesh.position.set(
-            this.x - this.game.width / 2,
-            -this.y + this.game.height / 2,
+            this.x + this.width / 2 - this.game.width / 2,
+            -this.y - this.height / 2 + this.game.height / 2,
             2 // In front of other objects
         );
         this.game.scene.add(this.mesh);
@@ -39,7 +39,7 @@ export default class PowerUp {
             this.active = false;
         }
 
-        this.mesh.position.y = -this.y + this.game.height / 2;
+        this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
     }
 
     draw(context) {
