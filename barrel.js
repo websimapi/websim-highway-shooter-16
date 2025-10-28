@@ -135,11 +135,12 @@ export default class Barrel {
     }
     
     resize(oldGameWidth, oldGameHeight) {
-        const yRatio = this.y / oldGameHeight;
+        const yRatio = oldGameHeight > 0 ? this.y / oldGameHeight : 0;
 
         const laneWidth = this.game.width / 3;
         const subLaneWidth = laneWidth / 3;
 
+        const oldWidth = this.width;
         this.width = subLaneWidth * 0.85;
         this.height = this.width;
 
@@ -148,13 +149,15 @@ export default class Barrel {
         this.y = this.game.height * yRatio;
 
         // Re-scale the mesh
-        const oldRadius = this.mesh.geometry.parameters.radiusTop;
-        const newRadius = this.width / 2;
-        const scaleFactor = newRadius / oldRadius;
-        this.mesh.scale.set(scaleFactor, scaleFactor, scaleFactor);
+        const scaleFactor = this.width / oldWidth;
+        this.mesh.scale.x *= scaleFactor;
+        this.mesh.scale.y *= scaleFactor;
+        this.mesh.scale.z *= scaleFactor;
         
         // Re-scale the text mesh
-        this.textMesh.scale.set(scaleFactor, scaleFactor, scaleFactor);
+        this.textMesh.scale.x *= scaleFactor;
+        this.textMesh.scale.y *= scaleFactor;
+        this.textMesh.scale.z *= scaleFactor;
     }
 
     updateHealthText() {

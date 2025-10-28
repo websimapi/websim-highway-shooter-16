@@ -229,6 +229,7 @@ export default class Game {
     resize(width, height, oldWidth, oldHeight) {
         this.width = width;
         this.height = height;
+        this.input.resize(oldWidth);
 
         // Resize all game objects
         this.player.resize(oldWidth, oldHeight);

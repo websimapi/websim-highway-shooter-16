@@ -43,14 +43,15 @@ export default class Projectile {
     }
 
     resize(oldGameWidth, oldGameHeight) {
+        if (oldGameWidth <= 0 || oldGameHeight <= 0) return;
         const xRatio = this.x / oldGameWidth;
         const yRatio = this.y / oldGameHeight;
 
         this.x = this.game.width * xRatio;
         this.y = this.game.height * yRatio;
         
-        this.mesh.position.x = this.x - this.game.width / 2;
-        this.mesh.position.y = this.y * -1 + this.game.height / 2;
+        this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;
+        this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
     }
 
     destroy() {

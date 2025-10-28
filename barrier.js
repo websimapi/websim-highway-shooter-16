@@ -82,7 +82,7 @@ export default class Barrier {
     }
 
     resize(oldGameWidth, oldGameHeight) {
-        const yRatio = this.y / oldGameHeight;
+        const yRatio = oldGameHeight > 0 ? this.y / oldGameHeight : 0;
 
         const laneWidth = this.game.width / 3;
         this.width = laneWidth;

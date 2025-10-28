@@ -47,11 +47,12 @@ export default class PowerUp {
     }
 
     resize(oldGameWidth, oldGameHeight) {
-        const xRatio = this.x / oldGameWidth;
-        const yRatio = this.y / oldGameHeight;
+        if (oldGameWidth <= 0 || oldGameHeight <= 0) return;
+        const xRatio = (this.x + this.width / 2) / oldGameWidth;
+        const yRatio = (this.y + this.height / 2) / oldGameHeight;
         
-        this.x = this.game.width * xRatio;
-        this.y = this.game.height * yRatio;
+        this.x = (this.game.width * xRatio) - this.width / 2;
+        this.y = (this.game.height * yRatio) - this.height / 2;
     }
 
     destroy() {

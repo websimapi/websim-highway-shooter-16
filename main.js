@@ -30,15 +30,14 @@ window.addEventListener('load', () => {
     let resizeTimeout;
 
     const handleResize = () => {
-        const oldWidth = canvas.width;
-        const oldHeight = canvas.height;
+        const oldWidth = game ? game.width : canvas.width;
+        const oldHeight = game ? game.height : canvas.height;
         
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
             setCanvasSize(); 
             if (game) {
                 game.resize(canvas.width, canvas.height, oldWidth, oldHeight);
-                game.input.resize(oldWidth);
             }
         }, 100); // 100ms debounce
     };
